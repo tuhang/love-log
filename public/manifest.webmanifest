@@ -1,0 +1,16 @@
+{
+  "name": "Love Log - 我们的时光纪念册",
+  "short_name": "Love Log",
+  "description": "记录我们的相遇时光、重要纪念日、甜蜜故事与愿望清单。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf7f8",
+  "theme_color": "#c8375a",
+  "icons": [
+    {
+      "src": "./heart.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
