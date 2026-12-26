@@ -2,7 +2,9 @@
 
 电影画册风格的开源情侣时光纪念馆：内置 **GPU 实时 WebGL 光影着色器**、**View Transitions 圆形涟漪双主题切换（昼光画册 / 子夜星幕）**、实时 Temporal 恋爱时钟、3D 胶片暗房展廊、百事手记与复古电影票根 PNG 导出，支持本地一键运行与 **GitHub Actions 自动部署到 GitHub Pages**。
 
-在线访问: [https://tuhang.github.io/love-log/](https://tuhang.github.io/love-log/)
+在线访问:
+- Cloudflare 专属域名: [https://love.hangtu.top/](https://love.hangtu.top/)
+- GitHub Pages 镜像: [https://tuhang.github.io/love-log/](https://tuhang.github.io/love-log/)
 
 ## 视觉与交互特性
 
@@ -41,6 +43,20 @@ npm run preview
 3. **开启 GitHub Pages**:
    - 进入仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。
    - 推送提交到 `main` 分支（或在 Actions 页面手动运行 `Deploy to GitHub Pages`），完成后即可访问 `https://<你的用户名>.github.io/love-log/`。
+
+## 部署到 Cloudflare（推荐，支持专属域名）
+
+项目已内置 `cloudflare.config.ts`（Workers Static Assets）：
+
+```bash
+# 预检部署
+npm run deploy:cf:dry
+
+# 一键部署到 Cloudflare 并自动绑定自定义域名
+npm run deploy:cf
+```
+
+如需在推送 `main` 时由 GitHub Actions 自动同步部署到 Cloudflare，在仓库 **Settings → Secrets and variables → Actions** 中添加 `CLOUDFLARE_API_TOKEN`（可选 `CLOUDFLARE_ACCOUNT_ID`）即可，仓库已自带 `.github/workflows/deploy-cloudflare.yml`。
 
 ## 分支说明
 

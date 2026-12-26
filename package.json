@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy:cf": "npm run build && cf deploy ./dist",
+    "deploy:cf:dry": "npm run build && cf deploy ./dist --dry-run"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^6.0.0",
@@ -30,6 +32,7 @@
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
+    "cf": "^1.4.0",
     "tailwindcss": "^4.1.3",
     "typescript": "^5.8.2",
     "vite": "^6.2.6"
