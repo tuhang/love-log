@@ -1,10 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowCounterClockwise,
-  Check,
-  Copy,
-  X,
-} from "@phosphor-icons/react";
+import { ArrowCounterClockwise, Check, Copy, X } from "@phosphor-icons/react";
 import type { CoupleConfig } from "@/config/couple";
 import { bindDialogDismiss, closeTopLayerDialog } from "@/lib/dialog";
 
@@ -76,17 +71,17 @@ export function CustomizerDialog({
       aria-labelledby="customizer-title"
       className="love-dialog w-full max-w-2xl"
     >
-      <div className="glass-panel mx-auto max-h-[88dvh] overflow-y-auto rounded-3xl p-6 sm:p-8">
+      <div className="editorial-glass mx-auto max-h-[88dvh] overflow-y-auto rounded-lg p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
           <div>
             <h2
               id="customizer-title"
-              className="text-xl font-bold tracking-tight text-ink"
+              className="font-display text-2xl font-medium tracking-tight text-ink"
             >
-              定制你们的主页
+              定制你们的纪念册
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-muted">
-              修改后立即生效并缓存在本地；复制配置写入仓库 `src/config/couple.ts` 即可通过 GitHub Actions 发布上线。
+              修改后立即在浏览器预览并缓存；复制 JSON 更新仓库 src/config/couple.ts 即可自动部署到 GitHub Pages。
             </p>
           </div>
           <button
@@ -119,7 +114,7 @@ export function CustomizerDialog({
                     partner1: { ...draft.partner1, name: e.target.value },
                   })
                 }
-                className="rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
+                className="rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
               />
             </div>
 
@@ -141,7 +136,7 @@ export function CustomizerDialog({
                     partner2: { ...draft.partner2, name: e.target.value },
                   })
                 }
-                className="rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
+                className="rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
               />
             </div>
           </div>
@@ -162,7 +157,7 @@ export function CustomizerDialog({
                 onChange={(e) =>
                   setDraft({ ...draft, firstMeetDate: e.target.value })
                 }
-                className="rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 font-mono text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
+                className="rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 font-mono text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
               />
             </div>
 
@@ -187,7 +182,7 @@ export function CustomizerDialog({
                         : e.target.value || "00:00:00",
                   })
                 }
-                className="rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 font-mono text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
+                className="rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 font-mono text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
               />
             </div>
           </div>
@@ -205,7 +200,7 @@ export function CustomizerDialog({
               required
               value={draft.heroTitle}
               onChange={(e) => setDraft({ ...draft, heroTitle: e.target.value })}
-              className="rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
+              className="rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
             />
           </div>
 
@@ -214,14 +209,14 @@ export function CustomizerDialog({
               htmlFor="cfg-motto"
               className="text-xs font-semibold text-ink"
             >
-              首页副标题 / 宣言
+              卷首语 / 副标题
             </label>
             <textarea
               id="cfg-motto"
               rows={2}
               value={draft.motto}
               onChange={(e) => setDraft({ ...draft, motto: e.target.value })}
-              className="rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
+              className="rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
             />
           </div>
 
@@ -231,7 +226,7 @@ export function CustomizerDialog({
                 htmlFor="cfg-avatar-1"
                 className="text-xs font-semibold text-ink"
               >
-                伴侣一头像路径或 URL
+                伴侣一肖像路径或 URL
               </label>
               <input
                 id="cfg-avatar-1"
@@ -243,7 +238,7 @@ export function CustomizerDialog({
                     partner1: { ...draft.partner1, avatar: e.target.value },
                   })
                 }
-                className="rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
+                className="rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
               />
             </div>
 
@@ -252,7 +247,7 @@ export function CustomizerDialog({
                 htmlFor="cfg-avatar-2"
                 className="text-xs font-semibold text-ink"
               >
-                伴侣二头像路径或 URL
+                伴侣二肖像路径或 URL
               </label>
               <input
                 id="cfg-avatar-2"
@@ -264,7 +259,7 @@ export function CustomizerDialog({
                     partner2: { ...draft.partner2, avatar: e.target.value },
                   })
                 }
-                className="rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
+                className="rounded-sm border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
               />
             </div>
           </div>
@@ -274,7 +269,7 @@ export function CustomizerDialog({
               <button
                 type="button"
                 onClick={() => void handleCopyJson()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-subtle"
+                className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-subtle"
               >
                 {copied ? (
                   <>
@@ -304,7 +299,7 @@ export function CustomizerDialog({
 
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-full bg-accent-solid px-6 py-2.5 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-accent-solid px-6 py-2.5 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover active:scale-[0.97]"
             >
               保存并预览
             </button>

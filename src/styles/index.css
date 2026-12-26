@@ -1,3 +1,7 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource/plus-jakarta-sans/400.css";
 @import "@fontsource/plus-jakarta-sans/500.css";
 @import "@fontsource/plus-jakarta-sans/600.css";
@@ -15,41 +19,41 @@
 :root {
   color-scheme: light dark;
 
-  /* Raw light tokens (Morning Rose Quartz - crisp porcelain, zero beige) */
-  --bg-light: #faf7f8;
-  --bg-subtle-light: #f3edf0;
+  /* Editorial Porcelain Daylight */
+  --bg-light: #f6f4f5;
+  --bg-subtle-light: #ede8ea;
   --surface-light: #ffffff;
-  --surface-glass-light: rgb(255 255 255 / 0.78);
-  --ink-light: #191417;
-  --ink-muted-light: #5c4e55;
-  --line-light: rgb(25 20 23 / 0.1);
-  --line-strong-light: rgb(25 20 23 / 0.18);
-  --accent-light: #c22e55;
-  --accent-solid-light: #c22e55;
-  --accent-hover-light: #a62346;
-  --accent-ink-light: #fff8fa;
-  --accent-soft-light: rgb(194 46 85 / 0.1);
-  --shadow-tint-light: rgb(138 52 78 / 0.1);
-  --scrollbar-track-light: #f3edf0;
-  --scrollbar-thumb-light: #b8a3ad;
+  --surface-glass-light: rgb(255 255 255 / 0.72);
+  --ink-light: #161114;
+  --ink-muted-light: #5c5056;
+  --line-light: rgb(22 17 20 / 0.11);
+  --line-strong-light: rgb(22 17 20 / 0.22);
+  --accent-light: #b32447;
+  --accent-solid-light: #b32447;
+  --accent-hover-light: #961c3a;
+  --accent-ink-light: #fff9fa;
+  --accent-soft-light: rgb(179 36 71 / 0.08);
+  --shadow-tint-light: rgb(32 16 24 / 0.12);
+  --scrollbar-track-light: #ede8ea;
+  --scrollbar-thumb-light: #b8aab1;
 
-  /* Raw dark tokens (Midnight Observatory - deep slate indigo, zero pure black) */
-  --bg-dark: #0e1018;
-  --bg-subtle-dark: #151824;
-  --surface-dark: #181c2a;
-  --surface-glass-dark: rgb(24 28 42 / 0.76);
-  --ink-dark: #f3eff5;
-  --ink-muted-dark: #a29bb0;
-  --line-dark: rgb(243 239 245 / 0.11);
-  --line-strong-dark: rgb(243 239 245 / 0.22);
-  --accent-dark: #f47292;
-  --accent-solid-dark: #c92c54;
-  --accent-hover-dark: #dd3b65;
-  --accent-ink-dark: #fff8fa;
-  --accent-soft-dark: rgb(244 114 146 / 0.16);
-  --shadow-tint-dark: rgb(5 7 15 / 0.55);
-  --scrollbar-track-dark: #151824;
-  --scrollbar-thumb-dark: #4c4f66;
+  /* Velvet Starlight Cinema */
+  --bg-dark: #08090f;
+  --bg-subtle-dark: #10121c;
+  --surface-dark: #131623;
+  --surface-glass-dark: rgb(18 21 34 / 0.68);
+  --ink-dark: #f4f0ee;
+  --ink-muted-dark: #a29aa6;
+  --line-dark: rgb(244 240 238 / 0.11);
+  --line-strong-dark: rgb(244 240 238 / 0.24);
+  --accent-dark: #f07693;
+  --accent-solid-dark: #bf2c52;
+  --accent-hover-dark: #d43860;
+  --accent-ink-dark: #fff9fa;
+  --accent-soft-dark: rgb(240 118 147 / 0.13);
+  --shadow-tint-dark: rgb(0 0 0 / 0.65);
+  --scrollbar-track-dark: #10121c;
+  --scrollbar-thumb-dark: #45485e;
 
   /* Fallback assignments for browsers without light-dark() */
   --color-bg: var(--bg-light);
@@ -88,7 +92,6 @@
     --color-scrollbar-thumb: var(--scrollbar-thumb-dark);
   }
 
-  /* Sync root color-scheme with <meta name="color-scheme"> override */
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
     --color-bg: var(--bg-dark);
@@ -120,6 +123,7 @@
     --color-line: var(--line-light);
     --color-line-strong: var(--line-strong-light);
     --color-accent: var(--accent-light);
+    --color-accent-solid: var(--accent-solid-light);
     --color-accent-hover: var(--accent-hover-light);
     --color-accent-ink: var(--accent-ink-light);
     --color-accent-soft: var(--accent-soft-light);
@@ -169,6 +173,7 @@
 }
 
 @theme inline {
+  --font-display: "Cormorant Garamond", "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -186,7 +191,6 @@
   --color-accent-soft: var(--color-accent-soft);
 }
 
-/* Base document styling */
 html {
   scroll-behavior: smooth;
   background-color: var(--color-bg);
@@ -207,63 +211,67 @@ body {
   background-color: var(--color-bg);
   color: var(--color-ink);
   overflow-x: clip;
-  /* Do not transition scrollbar-color to avoid WebKit flicker */
-  transition: background-color 0.35s ease, color 0.35s ease;
+  /* Never transition scrollbar-color (WebKit flicker bug) */
 }
 
 ::selection {
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-solid);
   color: var(--color-accent-ink);
 }
 
-/* Ambient aurora mesh (pure CSS radial layers, switches automatically with color-scheme) */
-.love-ambient-mesh {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(62% 52% at 14% 12%, rgb(228 115 148 / 0.14) 0%, transparent 72%),
-    radial-gradient(48% 45% at 88% 18%, rgb(246 176 154 / 0.16) 0%, transparent 70%),
-    radial-gradient(50% 42% at 52% 92%, rgb(214 134 164 / 0.1) 0%, transparent 74%);
+/* View Transition circular ripple for one-click dual-theme switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .love-ambient-mesh {
-    background:
-      radial-gradient(58% 48% at 16% 10%, rgb(240 101 135 / 0.14) 0%, transparent 70%),
-      radial-gradient(48% 46% at 86% 16%, rgb(92 118 214 / 0.16) 0%, transparent 72%),
-      radial-gradient(55% 44% at 50% 96%, rgb(186 72 118 / 0.12) 0%, transparent 74%);
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .love-ambient-mesh {
-  background:
-    radial-gradient(58% 48% at 16% 10%, rgb(240 101 135 / 0.14) 0%, transparent 70%),
-    radial-gradient(48% 46% at 86% 16%, rgb(92 118 214 / 0.16) 0%, transparent 72%),
-    radial-gradient(55% 44% at 50% 96%, rgb(186 72 118 / 0.12) 0%, transparent 74%);
+/* Fixed 35mm film grain texture on pointer-events-none layer (zero scroll repaint cost) */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Glass surface with physical inner refraction + reduced-transparency solid fallback */
-.glass-panel {
+/* Architectural frosted glass panel with reduced-transparency solid fallback */
+.editorial-glass {
   background-color: var(--color-surface-glass);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
   border: 1px solid var(--color-line);
   box-shadow:
-    0 18px 42px -24px var(--color-shadow-tint),
+    0 24px 56px -32px var(--color-shadow-tint),
     inset 0 1px 0 rgb(255 255 255 / 0.14);
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .glass-panel {
+  .editorial-glass {
     background-color: var(--color-surface);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 }
 
-/* CSS-driven theme toggle icons (accurate even without JS via :has + prefers-color-scheme) */
+/* CSS-driven theme toggle icons (stays accurate even without JS) */
 .theme-icon-to-dark {
   display: inline-flex;
 }
@@ -294,25 +302,25 @@ dialog.love-dialog {
   border: none;
   background: transparent;
   color: var(--color-ink);
-  max-width: min(94vw, 960px);
+  max-width: min(94vw, 980px);
   max-height: 92dvh;
   overflow: visible;
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
-  transition-duration: 0.28s;
+  transition-duration: 0.3s;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   transition-behavior: allow-discrete;
 
   @media (prefers-reduced-motion: no-preference) {
-    transform: translateY(12px) scale(0.96);
+    transform: translateY(14px) scale(0.96);
   }
 }
 
 dialog.love-dialog::backdrop {
-  background-color: rgb(10 12 20 / 0);
+  background-color: rgb(6 7 12 / 0);
   backdrop-filter: blur(0px);
   transition-property: background-color, backdrop-filter, display, overlay;
-  transition-duration: 0.28s;
+  transition-duration: 0.3s;
   transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
 }
@@ -328,16 +336,16 @@ dialog.love-dialog::backdrop {
     transform: translateY(0) scale(1);
 
     @starting-style {
-      transform: translateY(12px) scale(0.96);
+      transform: translateY(14px) scale(0.96);
     }
   }
 
   &::backdrop {
-    background-color: rgb(10 12 20 / 0.68);
-    backdrop-filter: blur(8px);
+    background-color: rgb(6 7 12 / 0.78);
+    backdrop-filter: blur(12px);
 
     @starting-style {
-      background-color: rgb(10 12 20 / 0);
+      background-color: rgb(6 7 12 / 0);
       backdrop-filter: blur(0px);
     }
   }
@@ -350,32 +358,7 @@ dialog.love-dialog::backdrop {
   }
 }
 
-/* Subtle heartbeat pulse strictly opted-in under no-preference */
-@keyframes soft-heartbeat {
-  0%, 100% {
-    transform: scale(1);
-  }
-  18% {
-    transform: scale(1.14);
-  }
-  34% {
-    transform: scale(1);
-  }
-  52% {
-    transform: scale(1.09);
-  }
-  70% {
-    transform: scale(1);
-  }
-}
-
-.heartbeat-pulse {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: soft-heartbeat 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  }
-}
-
-/* Vinyl spin for music button, opted-in under no-preference */
+/* Vinyl spin for ambient soundtrack button, opted-in under no-preference */
 @keyframes vinyl-spin {
   from {
     transform: rotate(0deg);
@@ -387,6 +370,30 @@ dialog.love-dialog::backdrop {
 
 .vinyl-spinning {
   @media (prefers-reduced-motion: no-preference) {
-    animation: vinyl-spin 6s linear infinite;
+    animation: vinyl-spin 6.5s linear infinite;
   }
+}
+
+/* Subtle cinema ticket perforation mask */
+.ticket-notches {
+  position: relative;
+}
+.ticket-notches::before,
+.ticket-notches::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-line);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ticket-notches::before {
+  left: -12px;
+}
+.ticket-notches::after {
+  right: -12px;
 }

@@ -1,5 +1,5 @@
+import { useRef } from "react";
 import {
-  Heart,
   MoonStars,
   MusicNotes,
   Pause,
@@ -14,17 +14,18 @@ interface NavbarProps {
   musicPlaying: boolean;
   musicTitle: string;
   motionPaused: boolean;
-  onToggleTheme: () => void;
+  onToggleTheme: (originEl: HTMLElement | null) => void;
   onToggleMusic: () => void;
   onToggleMotion: () => void;
   onOpenCustomizer: () => void;
 }
 
 const NAV_LINKS = [
-  { href: "#milestones", label: "纪念日" },
-  { href: "#stories", label: "故事" },
-  { href: "#gallery", label: "相册" },
-  { href: "#bucket-list", label: "清单" },
+  { href: "#milestones", label: "纪年" },
+  { href: "#stories", label: "影事" },
+  { href: "#gallery", label: "暗房" },
+  { href: "#bucket-list", label: "手记" },
+  { href: "#keepsake", label: "票根" },
 ];
 
 export function Navbar({
@@ -37,28 +38,32 @@ export function Navbar({
   onToggleMotion,
   onOpenCustomizer,
 }: NavbarProps) {
+  const themeBtnRef = useRef<HTMLButtonElement>(null);
+
   return (
-    <header className="sticky top-0 z-30 h-16 border-b border-line bg-canvas/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 h-16 border-b border-line bg-canvas/65 backdrop-blur-xl">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href="#top"
-          className="inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-ink transition-opacity hover:opacity-80"
+          className="inline-flex shrink-0 items-baseline gap-2.5 text-ink transition-opacity hover:opacity-75"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-accent-solid text-accent-ink">
-            <Heart size={16} weight="fill" aria-hidden="true" />
+          <span className="font-display text-2xl font-medium italic tracking-tight">
+            {siteTitle}
           </span>
-          <span className="whitespace-nowrap">{siteTitle}</span>
+          <span className="hidden font-mono text-[10px] tracking-[0.22em] text-muted uppercase sm:inline">
+            ARCHIVE
+          </span>
         </a>
 
         <nav
           aria-label="主导航"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-8 md:flex"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap text-sm font-medium text-muted transition-colors hover:text-ink"
+              className="whitespace-nowrap text-[13px] font-medium tracking-[0.08em] text-muted transition-colors hover:text-ink"
             >
               {item.label}
             </a>
@@ -66,18 +71,18 @@ export function Navbar({
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* WCAG 2.2.2 Pause/Play control for ambient particles (no aria-pressed when label swaps) */}
+          {/* WCAG 2.2.2 Pause/Play control for ambient GPU shader & particles */}
           <button
             type="button"
             onClick={onToggleMotion}
-            aria-label={motionPaused ? "播放背景动效" : "暂停背景动效"}
-            title={motionPaused ? "播放背景动效" : "暂停背景动效"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface/80 text-ink transition-all hover:border-line-strong hover:bg-subtle active:scale-[0.96]"
+            aria-label={motionPaused ? "播放光影背景" : "暂停光影背景"}
+            title={motionPaused ? "播放光影背景" : "暂停光影背景"}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface/65 text-ink transition-all hover:border-line-strong hover:bg-surface active:scale-[0.95]"
           >
             {motionPaused ? (
-              <Play size={16} weight="fill" aria-hidden="true" />
+              <Play size={14} weight="fill" aria-hidden="true" />
             ) : (
-              <Pause size={16} weight="fill" aria-hidden="true" />
+              <Pause size={14} weight="fill" aria-hidden="true" />
             )}
           </button>
 
@@ -87,25 +92,25 @@ export function Navbar({
             onClick={onToggleMusic}
             aria-label={
               musicPlaying
-                ? `暂停背景音乐: ${musicTitle}`
-                : `播放背景音乐: ${musicTitle}`
+                ? `暂停背景伴奏: ${musicTitle}`
+                : `播放背景伴奏: ${musicTitle}`
             }
             title={musicPlaying ? `正在播放: ${musicTitle}` : `播放: ${musicTitle}`}
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-all active:scale-[0.96]",
+              "inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-all active:scale-[0.95]",
               musicPlaying
                 ? "border-accent bg-accent-soft text-accent"
-                : "border-line bg-surface/80 text-ink hover:border-line-strong hover:bg-subtle",
+                : "border-line bg-surface/65 text-ink hover:border-line-strong hover:bg-surface",
             )}
           >
             <MusicNotes
-              size={16}
+              size={15}
               weight={musicPlaying ? "fill" : "regular"}
               className={musicPlaying ? "vinyl-spinning" : ""}
               aria-hidden="true"
             />
             <span className="hidden whitespace-nowrap sm:inline">
-              {musicPlaying ? "伴奏中" : "音乐"}
+              {musicPlaying ? "配乐中" : "配乐"}
             </span>
           </button>
 
@@ -113,32 +118,33 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenCustomizer}
-            aria-label="定制你们的主页"
-            title="定制你们的主页"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface/80 text-ink transition-all hover:border-line-strong hover:bg-subtle active:scale-[0.96]"
+            aria-label="定制你们的纪念册"
+            title="定制你们的纪念册"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface/65 text-ink transition-all hover:border-line-strong hover:bg-surface active:scale-[0.95]"
           >
-            <SlidersHorizontal size={16} weight="bold" aria-hidden="true" />
+            <SlidersHorizontal size={15} weight="bold" aria-hidden="true" />
           </button>
 
-          {/* One-click dual theme toggle with CSS-driven icon/SR-label states */}
+          {/* One-click dual theme toggle with circular ripple View Transition */}
           <button
+            ref={themeBtnRef}
             type="button"
-            onClick={onToggleTheme}
-            title="一键切换晨曦/星空主题"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 text-xs font-medium text-ink transition-all hover:border-accent/50 hover:text-accent active:scale-[0.96]"
+            onClick={() => onToggleTheme(themeBtnRef.current)}
+            title="一键切换昼光 / 星幕双主题"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong bg-surface/75 px-3.5 text-xs font-medium text-ink transition-all hover:border-accent/60 hover:text-accent active:scale-[0.95]"
           >
             <span className="theme-icon-to-dark items-center gap-1.5">
-              <MoonStars size={16} weight="duotone" aria-hidden="true" />
-              <span className="sr-only">切换到星空深色主题</span>
+              <MoonStars size={15} weight="duotone" aria-hidden="true" />
+              <span className="sr-only">切换到子夜星幕深色主题</span>
               <span aria-hidden="true" className="hidden whitespace-nowrap sm:inline">
-                星空
+                星幕
               </span>
             </span>
             <span className="theme-icon-to-light items-center gap-1.5">
-              <SunHorizon size={16} weight="duotone" aria-hidden="true" />
-              <span className="sr-only">切换到晨曦浅色主题</span>
+              <SunHorizon size={15} weight="duotone" aria-hidden="true" />
+              <span className="sr-only">切换到晨光画册浅色主题</span>
               <span aria-hidden="true" className="hidden whitespace-nowrap sm:inline">
-                晨曦
+                昼光
               </span>
             </span>
           </button>

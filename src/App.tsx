@@ -21,18 +21,19 @@ import {
 import {
   getResolvedScheme,
   subscribeColorScheme,
-  toggleColorScheme,
+  toggleColorSchemeWithTransition,
   type ColorScheme,
 } from "@/lib/theme";
 import { AmbientCanvas } from "@/components/AmbientCanvas";
-import { BucketList } from "@/components/BucketList";
+import { BucketFolio } from "@/components/BucketFolio";
+import { CinemaChronicle } from "@/components/CinemaChronicle";
 import { CustomizerDialog } from "@/components/CustomizerDialog";
+import { DarkroomCoverflow } from "@/components/DarkroomCoverflow";
 import { HeroSection } from "@/components/HeroSection";
-import { MilestoneBento } from "@/components/MilestoneBento";
+import { KeepsakeTicketSection } from "@/components/KeepsakeTicketSection";
+import { MilestonePanorama } from "@/components/MilestonePanorama";
 import { Navbar } from "@/components/Navbar";
-import { PhotoGallery } from "@/components/PhotoGallery";
-import { StoryTimeline } from "@/components/StoryTimeline";
-import { WhisperSection } from "@/components/WhisperSection";
+import { WebGLAtmosphere } from "@/components/WebGLAtmosphere";
 
 function loadBucketState(initial: BucketGoal[]): BucketGoal[] {
   try {
@@ -74,30 +75,27 @@ export function App() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const palette =
       getResolvedScheme() === "dark"
-        ? ["#f06587", "#ffd1dc", "#a5b4fc", "#fde68a"]
-        : ["#c22e55", "#f06587", "#f59e0b", "#fda4af"];
+        ? ["#f07693", "#e4c2a1", "#ffdce4", "#94a3b8"]
+        : ["#b32447", "#e06d88", "#d4a373", "#f4acb7"];
 
     void confetti({
-      particleCount: 68,
-      spread: 74,
+      particleCount: 64,
+      spread: 72,
       origin: { y: 0.62 },
       colors: palette,
     });
   }, []);
 
-  // Subscribe to OS color-scheme and cross-tab storage sync
   useEffect(() => {
     return subscribeColorScheme((resolved) => {
       setScheme(resolved);
     });
   }, []);
 
-  // Keep document title synchronized with couple names
   useEffect(() => {
     document.title = `${config.partner1.name} & ${config.partner2.name} - ${config.siteTitle}`;
   }, [config.partner1.name, config.partner2.name, config.siteTitle]);
 
-  // Live Temporal clock + upcoming milestones
   useEffect(() => {
     let active = true;
     let timerId: number | null = null;
@@ -116,7 +114,7 @@ export function App() {
             ),
           );
         } catch {
-          // Ignore malformed custom date while typing
+          // Ignore invalid transient input
         }
       };
 
@@ -159,16 +157,16 @@ export function App() {
     fireCelebration,
   ]);
 
-  // Clean up audio on unmount
   useEffect(() => {
     return () => {
       ambientAudio.stop();
     };
   }, []);
 
-  const handleToggleTheme = () => {
-    const next = toggleColorScheme();
-    setScheme(next);
+  const handleToggleTheme = (originEl: HTMLElement | null) => {
+    toggleColorSchemeWithTransition(originEl, (next) => {
+      setScheme(next);
+    });
   };
 
   const handleToggleMusic = () => {
@@ -189,7 +187,7 @@ export function App() {
 
   const handleToggleGoal = (id: string) => {
     setBucketItems((prev) => {
-      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayStr = new Date().toISOString().slice(0, 10).replace(/-/g, ".");
       const next = prev.map((item) => {
         if (item.id !== id) return item;
         const becomingDone = !item.done;
@@ -222,8 +220,9 @@ export function App() {
 
   return (
     <div className="relative min-h-[100dvh] bg-canvas text-ink">
-      <div aria-hidden="true" className="love-ambient-mesh" />
+      <WebGLAtmosphere scheme={scheme} paused={motionPaused} />
       <AmbientCanvas scheme={scheme} paused={motionPaused} />
+      <div aria-hidden="true" className="film-grain-overlay" />
 
       <Navbar
         siteTitle={config.siteTitle}
@@ -244,24 +243,26 @@ export function App() {
           onOpenCustomizer={() => setCustomizerOpen(true)}
         />
 
-        <MilestoneBento milestones={milestones} />
+        <MilestonePanorama milestones={milestones} />
 
-        <StoryTimeline stories={config.stories} />
+        <CinemaChronicle stories={config.stories} />
 
-        <PhotoGallery photos={config.photos} />
+        <DarkroomCoverflow photos={config.photos} />
 
-        <BucketList items={bucketItems} onToggleGoal={handleToggleGoal} />
+        <BucketFolio items={bucketItems} onToggleGoal={handleToggleGoal} />
 
-        <WhisperSection config={config} elapsed={elapsed} />
+        <KeepsakeTicketSection config={config} elapsed={elapsed} />
       </main>
 
       <footer className="relative z-10 border-t border-line py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-muted sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-xs text-muted sm:flex-row sm:px-8">
           <div className="inline-flex items-center gap-1.5">
-            <span>Made with</span>
-            <Heart size={14} weight="fill" className="text-accent" aria-hidden="true" />
+            <span className="font-display text-sm italic text-ink">
+              {config.siteTitle}
+            </span>
+            <Heart size={13} weight="fill" className="text-accent" aria-hidden="true" />
             <span>
-              for {config.partner1.name} &amp; {config.partner2.name}
+              {config.partner1.name} &amp; {config.partner2.name}
             </span>
           </div>
 
